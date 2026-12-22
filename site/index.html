@@ -119,18 +119,13 @@
 </footer>
 
 <script>
-  // Shows the newest build's number and date, and points the button straight at its APK.
-  // If GitHub can't be reached, the button keeps its fixed link to the newest release's AutoSentry.apk.
+  // Shows the newest build's number and date. The button always uses the fixed latest-release link.
   (function () {
-    var button = document.getElementById('download');
     var label = document.getElementById('build');
     fetch('https://api.github.com/repos/AmResthtx/autosentrypublicapp/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rel) {
-        var apks = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
-        if (!apks.length) return;
-        var fixed = apks.filter(function (a) { return a.name === 'AutoSentry.apk'; })[0];
-        button.href = (fixed || apks[0]).browser_download_url;
+        if (!(rel.assets || []).some(function (a) { return a.name === 'AutoSentry.apk'; })) return;
         var m = /-build(\d+)$/.exec(rel.tag_name || '');
         var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
         label.textContent = (m ? 'Build ' + m[1] : rel.tag_name) + (when ? ', released ' + when : '') + '. Free.';
