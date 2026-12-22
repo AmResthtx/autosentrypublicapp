@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download AutoSentry for Android: service tracking for the Ford 7.3L Power Stroke</title>
+<meta name="description" content="AutoSentry is a free Android app for the 1999-2003 Ford 7.3L Power Stroke. Pair an OBDLink adapter once and it records each drive and keeps your miles, oil life and service schedule.">
+<meta name="theme-color" content="#1B1C23">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download AutoSentry for Android">
+<meta property="og:description" content="Free maintenance tracking and live gauges for the 1999-2003 Ford 7.3L Power Stroke. Pair an OBDLink adapter once; it records each drive on its own.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%235B6B7C'/%3E%3Cpath d='M10 33A14 14 0 1 1 38 33M24 30l8-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1B1C23;
+    --surface: #23242D;
+    --line: #33343F;
+    --text: #E6E6E8;
+    --muted: #9A9AA3;
+    --ok: #7ADC69;
+    --teal: #4DD9C8;
+    --display: "Bahnschrift", "DIN Alternate", "DIN Condensed", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); }
+  h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; }
+  p { margin: 0; }
+  main { max-width: 560px; margin: 0 auto; padding: 40px 20px 32px; }
+
+  .hero { text-align: center; }
+  .logo { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+  .name { font: 600 30px var(--display); letter-spacing: .02em; margin-top: 14px; }
+  .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+  h1 { font-size: clamp(28px, 7vw, 38px); margin: 22px auto 12px; max-width: 18ch; }
+  h1 span { color: var(--ok); }
+  .lede { color: var(--muted); max-width: 46ch; margin: 0 auto; }
+
+  .download {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; min-height: 64px; margin-top: 28px; padding: 0 24px;
+    border-radius: 16px; background: var(--ok); color: #10200D;
+    font: 700 20px var(--body); text-decoration: none;
+    box-shadow: 0 6px 24px rgba(122,220,105,.25);
+  }
+  .download:hover, .download:focus-visible { background: #8FE680; }
+  .download:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .download svg { width: 26px; height: 26px; flex: none; }
+  .build { color: var(--muted); font-size: 14px; margin-top: 10px; min-height: 1.5em; }
+
+  .count { margin-top: 8px; }
+  .count b { color: var(--ok); font: 600 22px var(--display); }
+
+  section { margin-top: 36px; padding: 22px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  h2 { font-size: 21px; margin-bottom: 12px; }
+  ul, ol { margin: 0; padding-left: 22px; }
+  li + li { margin-top: 8px; }
+  .note { color: var(--muted); font-size: 15px; margin-top: 14px; }
+
+  footer { max-width: 560px; margin: 0 auto; padding: 8px 20px 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="hero">
+    <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="AutoSentry logo"><rect width="48" height="48" rx="10" fill="#5B6B7C"/><path d="M10 33A14 14 0 1 1 38 33M24 30l8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="name">AutoSentry</p>
+    <p class="eyebrow">For the 1999&ndash;2003 Ford 7.3L Power Stroke</p>
+
+    <h1>Your truck&rsquo;s service log, <span>on autopilot.</span></h1>
+    <p class="lede">Pair an OBDLink adapter once. After that, AutoSentry checks for key-on by itself, records each drive, and keeps your miles, oil life and service schedule up to date.</p>
+
+    <a class="download" id="download" href="https://github.com/AmResthtx/autosentrypublicapp/releases/latest/download/AutoSentry.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      Download for Android
+    </a>
+    <p class="build" id="build">Always the newest build. Free.</p>
+    <p class="count" id="count" hidden></p>
+  </div>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it does today</h2>
+    <ul>
+      <li><b>Records each drive on its own</b> once the adapter is paired, with no need to open the app.</li>
+      <li><b>Live gauges</b> you pick, including 7.3L readings such as ICP and IPR duty.</li>
+      <li><b>Oil life and a 24-item service schedule</b> by miles or months, with one alert after a drive, never while you&rsquo;re driving.</li>
+      <li><b>Maintenance log</b> with photos of receipts, part numbers and installs.</li>
+      <li><b>Your data stays on your phone or tablet.</b> The app has no internet permission.</li>
+    </ul>
+    <p class="note">This is an early build. Its Ford 7.3L readings haven&rsquo;t been confirmed on a truck yet, and the app labels them that way.</p>
+  </section>
+
+  <section aria-labelledby="need">
+    <h2 id="need">What you need</h2>
+    <ul>
+      <li>An Android phone or tablet, Android 7 or newer.</li>
+      <li>An OBDLink MX+ or LX Bluetooth adapter. The OBDLink CX won&rsquo;t connect.</li>
+    </ul>
+    <p class="note">iPhone version: in the works.</p>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Installing</h2>
+    <ol>
+      <li>Tap <b>Download for Android</b>, then open the file when it finishes.</li>
+      <li>Android asks to allow installs from your browser, because the app isn&rsquo;t from Google Play. Tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back. (On older phones the switch is called <b>Unknown sources</b>.)</li>
+      <li>Tap <b>Install</b>.</li>
+    </ol>
+    <p class="note">To update, download again and install over the old version. Your trips, service log and photos stay.</p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Ellis H. Smith. All rights reserved. Free to download and use, not to resell. <a href="https://github.com/AmResthtx/autosentrypublicapp/releases">All builds</a>
+</footer>
+
+<script>
+  // Shows the newest build's number and date, and points the button straight at its APK.
+  // If GitHub can't be reached, the button keeps its fixed link to the newest release's AutoSentry.apk.
+  (function () {
+    var button = document.getElementById('download');
+    var label = document.getElementById('build');
+    fetch('https://api.github.com/repos/AmResthtx/autosentrypublicapp/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rel) {
+        var apks = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
+        if (!apks.length) return;
+        var fixed = apks.filter(function (a) { return a.name === 'AutoSentry.apk'; })[0];
+        button.href = (fixed || apks[0]).browser_download_url;
+        var m = /-build(\d+)$/.exec(rel.tag_name || '');
+        var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        label.textContent = (m ? 'Build ' + m[1] : rel.tag_name) + (when ? ', released ' + when : '') + '. Free.';
+      })
+      .catch(function () {});
+  })();
+
+  // Counts real downloads of the file this button gives out, AutoSentry.apk, across every
+  // release, from GitHub's own counters. The versioned APKs are left out: they get a
+  // download on every build, even ones replaced minutes later, which looks automatic.
+  // If GitHub can't be reached, no count is shown.
+  (function () {
+    var out = document.getElementById('count'), total = 0;
+    function add(page) {
+      return fetch('https://api.github.com/repos/AmResthtx/autosentrypublicapp/releases?per_page=100&page=' + page, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (list) {
+          list.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) { if (a.name === 'AutoSentry.apk') total += a.download_count; });
+          });
+          if (list.length === 100) return add(page + 1);
+        });
+    }
+    add(1).then(function () {
+      if (!total) return;
+      var n = document.createElement('b');
+      n.textContent = total.toLocaleString();
+      out.append('Downloaded ', n, total === 1 ? ' time' : ' times');
+      out.hidden = false;
+    }).catch(function () {});
+  })();
+</script>
+
+</body>
+</html>
