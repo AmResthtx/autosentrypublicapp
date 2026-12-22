@@ -1,0 +1,29 @@
+Copyright (c) 2026 Ellis H. Smith. All rights reserved.
+
+What you may do
+
+You may download the AutoSentry app from its official download page or this
+repository's releases, and use it free of charge on your own devices.
+
+What you may not do without written permission from Ellis H. Smith
+
+- Sell the app, charge for it, or put it in something you sell.
+- Copy, change, republish or share the app or any of its source code,
+  documentation, text or images, or make other works from them.
+
+GitHub's Terms of Service let other GitHub users view and fork a public
+repository on GitHub. Nothing here gives any right beyond that.
+
+The app is provided as is, with no warranty of any kind. To the extent the law
+allows, Ellis H. Smith is not liable for any damage that comes from using it.
+
+Earlier versions
+
+Versions first made public under the Apache License 2.0 stay under that license.
+This notice covers every version after them.
+
+Other people's work
+
+Some files and libraries belong to others and keep their own licenses. These
+include plugins/autosentry (MIT, see its LICENSE file), the Gradle wrapper
+(Apache License 2.0) and the Android libraries the app is built with.
