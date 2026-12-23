@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unlock X-ray 7.3 in AutoSentry</title>
+<meta name="theme-color" content="#1B1C23">
+<style>
+  :root { color-scheme: dark; --bg:#1B1C23; --surface:#23242D; --line:#33343F; --text:#E6E6E8; --muted:#9A9AA3; --ok:#7ADC69; --teal:#4DD9C8; --warn:#FFD84A;
+    --display:"Bahnschrift","DIN Alternate","DIN Condensed",system-ui,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--body); }
+  main { max-width: 520px; margin: 0 auto; padding: 40px 20px; }
+  .tag { color: var(--teal); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font: 600 30px/1.15 var(--display); margin: 6px 0 14px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .go { display: flex; align-items: center; justify-content: center; min-height: 58px; margin: 22px 0 12px; border-radius: 14px;
+    background: var(--warn); color: #1E1E22; font: 700 19px var(--body); text-decoration: none; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 22px; }
+  textarea { width: 100%; min-height: 96px; margin: 8px 0; padding: 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: #15161C; color: var(--text); font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; resize: none; }
+  button { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--teal); background: none; color: var(--teal); font: 600 16px var(--body); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">AutoSentry X-ray 7.3</p>
+  <h1 id="title">Checking your payment&hellip;</h1>
+  <p id="msg">This takes a second.</p>
+
+  <div id="ok" hidden>
+    <a class="go" id="open" href="#">Open AutoSentry</a>
+    <p class="muted">Tap the button and X-ray unlocks in the app. Open it from X-ray in the side menu.</p>
+    <div class="box">
+      <p><b>Your unlock code</b></p>
+      <p class="muted">Save it. If the button doesn't open the app, or you reinstall AutoSentry later, paste it in the app under X-ray, then Enter unlock code.</p>
+      <textarea id="code" readonly></textarea>
+      <button id="copy" type="button">Copy code</button>
+    </div>
+  </div>
+</main>
+<script>
+(async () => {
+  const CHECK = 'https://autosentry-xray-check.huntersdecoy.workers.dev/token';
+  const $ = id => document.getElementById(id);
+  const say = (t, m) => { $('title').textContent = t; $('msg').textContent = m; };
+  const u = new URL(location.href), id = u.searchParams.get('paid') || '';
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return say('No payment found', 'Buy X-ray 7.3 from X-ray in the AutoSentry side menu. This page opens by itself after you pay.');
+  let j;
+  try { j = await (await fetch(CHECK + '?session_id=' + encodeURIComponent(id))).json(); }
+  catch (e) { return say('Couldn\u2019t check the payment', 'Check your signal, then reload this page. You won\u2019t be charged again.'); }
+  if (!j.paid || !j.token) {
+    if (j.why === 'old') return say('This link has run out', 'Unlock links work for 24 hours after paying. Reply to your Stripe receipt email and we\u2019ll send you a code.');
+    if (j.why === 'not_set_up' || j.why === 'stripe_down' || j.why === 'stripe_error') return say('Couldn\u2019t check the payment yet', 'Reload this page in a minute. You won\u2019t be charged again.');
+    return say('Stripe hasn\u2019t marked this as paid', 'If you were charged, reply to your Stripe receipt email and we\u2019ll sort it out.');
+  }
+  history.replaceState(null, '', u.pathname);
+  const deep = 'autosentry://xray?token=' + encodeURIComponent(j.token);
+  // Chrome on Android opens apps from intent: links; other browsers use the plain link.
+  $('open').href = /Android/i.test(navigator.userAgent) && /Chrome/i.test(navigator.userAgent)
+    ? 'intent://xray?token=' + encodeURIComponent(j.token) + '#Intent;scheme=autosentry;end' : deep;
+  $('code').value = j.token;
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(j.token); } catch (e) { $('code').select(); document.execCommand('copy'); }
+    $('copy').textContent = 'Copied';
+  };
+  say('Paid. Thanks!', 'X-ray 7.3 is yours.');
+  $('ok').hidden = false;
+})();
+</script>
+</body>
+</html>
